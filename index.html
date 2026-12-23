@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>2026 나의 AI 연말결산</title>
+<meta name="claude:search" content="올해 AI를 어떻게 썼는지 돌아보는 직장인용 연말결산 테스트. 업무 시간을 단계별로 추정하고 일하는 습관을 진단하면, 분석 화면을 거쳐 여섯 가지 AI 활용 유형과 DRIVE 단계별 실천도, 절약 시간, 추천 AI가 나온다. 검은 배경에 회로선 그래픽. 유형 테스트, AI 문해력 진단.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08080a">
+<meta name="description" content="올해 AI로 내 업무 능률은 얼마나 올랐을까요? 2분 진단으로 확인하는 나의 AI 활용 유형.">
+<!-- 공유 미리보기: 도메인이 정해지면 아래 두 줄의 '배포주소'를 바꿔 주세요 -->
+<meta property="og:url" content="https://배포주소/">
+<meta property="og:image" content="https://배포주소/og.png">
+<meta property="og:title" content="2026 나의 AI 연말결산">
+<meta property="og:description" content="올해 AI로 내 업무 능률은 얼마나 올랐을까요? 2분 진단으로 확인하는 나의 AI 활용 유형.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root{color-scheme:dark;--bg:#08080a;--up:#121216;--ink:#fff;--sub:#b4b4bd;--line:#32323a;--red:#e60013;--hot:#ff5562;--mint:#8fe3cf;--gr:linear-gradient(90deg,#b9a5f5,#83c6f2,#8fe3cf);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+main{position:relative;max-width:680px;margin:auto;padding:24px 20px 72px}
+body.ad main{padding-bottom:128px}
+h1,h2,h3,p,blockquote,dl,dd{margin:0}
+h1{font-size:clamp(38px,9.5vw,58px);line-height:1.1;font-weight:800;letter-spacing:-.035em}
+h2{font-size:clamp(25px,6.2vw,34px);line-height:1.32;font-weight:800;letter-spacing:-.03em}
+h3{font-size:19px;line-height:1.4;font-weight:700;letter-spacing:-.02em}
+h1:focus,h2:focus{outline:0}
+small,.s{font-size:14px;color:var(--sub);line-height:1.6}
+button,.btn{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:0;min-height:52px;padding:12px 18px;cursor:pointer;text-align:left;text-decoration:none;display:block;width:100%;transition:background .25s,border-color .25s,transform .25s var(--ease)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.go{background:var(--red);border-color:var(--red);font-weight:700;text-align:center;font-size:18px}
+.go:hover{background:#c40010;border-color:#c40010}
+svg{display:block;width:100%;height:auto}
+/* 화면 전환 */
+#app.out{opacity:0;transform:translateY(-8px);transition:opacity .18s,transform .18s}
+.in>*{animation:rise .6s var(--ease) both;animation-delay:calc(var(--i,0)*70ms)}
+.in>:nth-child(2){--i:1}.in>:nth-child(3){--i:2}.in>:nth-child(4){--i:3}.in>:nth-child(5){--i:4}.in>:nth-child(n+6){--i:5}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.art path[pathLength="1"]{stroke-dasharray:1;animation:draw 1.6s var(--ease) both}
+.art circle{animation:fade .5s 1.2s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+/* 배경 회로 */
+#wire{position:fixed;inset:0;z-index:-1;opacity:.55;pointer-events:none}
+#wire svg{width:100%;height:100%}
+#wire .p{stroke-dasharray:.05 1;animation:run 9s linear infinite}
+#wire .p:nth-of-type(2n){animation-duration:13s;animation-delay:-4s}
+@keyframes run{from{stroke-dashoffset:1.05}to{stroke-dashoffset:0}}
+@media(max-width:999px){#wire{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 시작 */
+.intro{min-height:calc(100svh - 96px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.intro p{color:var(--sub);font-size:18px}
+.facts{display:flex;gap:28px;border-top:1px solid var(--line);padding-top:16px;font-size:15px;color:var(--sub)}
+.facts b{color:#fff;font-size:20px;margin-right:4px}
+/* 문항 */
+.top{margin-bottom:36px}
+.top div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top button{width:auto;min-height:44px;padding:6px 14px;font-size:15px}
+.top .pt{font-size:15px;color:var(--sub)}.top .pt b{color:#fff;margin-right:8px}
+.seg{display:grid!important;grid-template-columns:2fr 6fr 4fr 8fr;gap:5px!important;margin-top:14px}
+.seg i{height:4px;background:var(--line);overflow:hidden}
+.seg i::after{content:"";display:block;height:100%;width:calc(var(--v)*100%);background:var(--gr);transition:width .5s var(--ease)}
+.base{display:inline-block;border:1px solid var(--mint);color:var(--mint);font-size:14px;padding:4px 10px;margin-bottom:14px}
+.q p{color:var(--sub);margin-top:12px}
+.opts{display:grid;gap:10px;margin-top:28px}
+.opts button{position:relative;padding:15px 18px;overflow:hidden}
+.opts button::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gr);transform:scaleX(0);transform-origin:left;transition:transform .32s var(--ease)}
+@media(hover:hover){.opts button:hover{border-color:#8a8a96;background:var(--up)}}
+.opts .on{border-color:#fff;background:#1b1b21}
+.opts .on::after{transform:scaleX(1)}
+.two{grid-template-columns:1fr 1fr}
+.two button:last-child:nth-child(odd){grid-column:1/-1}
+.two button{min-height:56px;padding:12px 16px;line-height:1.35}
+.opts button:has(small){display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lgs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lgs button{display:grid;justify-items:center;gap:8px;padding:14px 6px 12px;font-size:15px;line-height:1.3;text-align:center}
+.lgs button:last-child:nth-child(3n+1){grid-column:1/-1;display:flex;align-items:center;justify-content:center;padding:10px}
+.lkq{padding-top:4vh}
+.lk{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:44px;position:relative}
+.lk::before{content:"";position:absolute;left:10%;right:10%;top:29px;height:7px;border-block:2px solid #4a4a55}
+.lk button{border:0;background:none!important;padding:8px 2px;min-height:104px;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:14px;line-height:1.3;color:var(--sub);text-align:center;overflow:visible}
+.lk button::after{display:none}
+.lk i{width:48px;height:48px;border:2px solid #8a8a96;background:var(--bg);display:grid;place-items:center;transition:all .28s var(--ease)}
+.lk i::after{content:"";width:22px;height:22px;background:var(--gr);transform:scale(0);transition:transform .28s var(--ease)}
+.lk .on{color:#fff;font-weight:700}.lk .on i{border-color:#fff;transform:scale(1.12)}.lk .on i::after{transform:none}
+@media(hover:hover){.lk button:hover{color:#fff}.lk button:hover i{border-color:#fff}}
+.lg{flex:none;width:44px;height:44px;background:#fff;color:#0b0b0d;display:grid;place-items:center;font-weight:800;font-size:16px;font-style:normal;overflow:hidden;border-radius:11px}
+.lg img{width:100%;height:100%;object-fit:contain;grid-area:1/1;background:#fff}
+.lg span{grid-area:1/1}
+/* 중간 화면 */
+.mid{display:grid;gap:22px;padding-top:3vh}
+.mid .n{font-size:clamp(76px,22vw,132px);line-height:.95;letter-spacing:-.05em;font-weight:800}
+.mid p{color:var(--sub)}
+.rc{background:#fff;color:#0b0b0d;padding:22px 20px}
+.rc div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #b9b9c0}
+.rc div:last-of-type{border:0;padding-top:16px;align-items:baseline}
+.rc b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc .t{font-size:clamp(30px,8.6vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.rc .m{color:#c4000f}
+.rc small{display:block;color:#5c5c66;font-size:13px;font-weight:400}
+.rc p{background:#eef0f2;margin:14px 0 0!important;padding:13px 14px;font-size:16px;line-height:1.5;color:#0b0b0d}.rc p small{margin-top:3px;font-size:14px}.rc p b{white-space:normal}
+/* 분석 중 */
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+.ana{min-height:calc(100svh - 96px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.ana .st{font-size:19px;font-weight:700}
+.pn{font-size:32px;font-weight:700;line-height:1;letter-spacing:-.03em}.pn b{font-size:clamp(76px,20vw,112px);font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-right:4px}
+.load{height:6px;background:var(--line)}.load i{display:block;height:100%;width:0;background:var(--gr)}
+.sm{display:grid;gap:16px;margin:8px 0 0}.fig{width:100%}
+@media(min-width:640px){.sm{grid-template-columns:320px minmax(0,1fr);gap:36px;margin:22px 0 10px;align-items:end}}
+.bk{position:relative;height:256px}
+.bk img,.bk .ph{position:absolute;left:0;top:0;height:240px;width:auto;aspect-ratio:145/210;box-shadow:0 0 0 1px #3a3a44}
+.bk svg{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 100% 0 0);animation:wipe 1.4s .4s var(--ease) forwards}
+.bk path{fill:none;stroke:#3a3a44;stroke-width:2;vector-effect:non-scaling-stroke;transition:stroke .6s}
+.bk .lit{stroke:#83c6f2}
+.dr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.dr span{height:46px;border:2px solid var(--line);display:grid;place-items:center;font-size:22px;font-weight:800;color:#5a5a66;transition:background .5s,color .5s,border-color .5s}
+.dr .ok{color:#fff;border-color:#6b6b78}.dr .now{color:#0b0b0d;background:#fff;border-color:#fff}
+.ana{margin-bottom:-44px}@media(min-width:640px){.bk{height:318px}.bk img,.bk .ph{height:300px}.dr span{height:58px}}@media(max-width:639px){.ana{gap:12px}.pn b{font-size:64px}}
+.say{min-height:86px}.say>*{animation:rise .5s var(--ease) both}.say h3{font-size:21px}.say p{color:var(--sub);margin-top:6px}
+.ana .go{animation:none;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .5s,transform .5s var(--ease),background .25s}
+.ana .go.show{opacity:1;pointer-events:auto;transform:none}
+/* 결과 */
+.card{border:1px solid #fff;padding:22px 20px 24px;position:relative}
+.card::before{content:"";position:absolute;inset:-1px -1px auto;height:5px;background:var(--gr)}
+.lab{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.lab b{font-size:17px}
+.card .art{max-width:300px;margin:18px auto 14px}
+.card h1{font-size:clamp(44px,12.4vw,68px)}
+.card .lead{font-size:18px;font-weight:600;margin-top:12px}
+.card .d{color:var(--sub);margin-top:8px}
+.pts{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:15px;color:var(--sub)}
+.pts b{display:block;color:#fff;font-size:16px;line-height:1.4}.pts strong{color:#fff;font-size:46px;line-height:1;letter-spacing:-.04em;white-space:nowrap}.pts small{font-size:18px;color:#fff;margin-left:2px}
+.sec{margin-top:44px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px;position:relative}
+.tabs::before{content:"";position:absolute;left:4%;right:4%;top:50px;height:9px;border-block:2px solid #83c6f2;opacity:.6}
+.tabs button{position:relative;padding:0;min-height:0;border:0;text-align:center;font-size:13px;color:var(--sub);line-height:1.3}
+.tabs em{font-style:normal;white-space:nowrap;letter-spacing:-.04em;display:block;height:22px;font-weight:700;color:var(--mint)}
+.tabs .w em{color:var(--hot)}
+.tabs b{display:grid;place-items:center;height:62px;margin-bottom:8px;background:var(--bg);border:2px solid #fff;color:#fff;font-size:28px;transition:transform .3s var(--ease),background .25s,color .25s}
+.tabs .w b{background:var(--red);border-color:var(--red)}
+.tabs button:hover b{transform:scale(1.14)}
+.tabs [aria-selected=true] b{transform:scale(1.1);background:#fff;color:#0b0b0d;border-color:#fff}
+.tabs .w[aria-selected=true] b{background:var(--red);border-color:var(--red);color:#fff}
+.tabs [aria-selected=true]{color:#fff}
+.pan{background:var(--up);padding:18px;margin-top:18px;min-height:150px}
+.pan>*{animation:rise .4s var(--ease) both}
+.pan p{margin-top:6px;color:var(--sub)}
+.lv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:14px;font-size:15px}
+.lv i{height:6px;background:var(--line)}.lv i::after{content:"";display:block;height:100%;width:var(--v);background:var(--gr)}
+.acc{border-top:1px solid var(--line);margin-top:14px}
+.it{border-bottom:1px solid var(--line)}
+.it>button{border:0;padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:4px 12px;align-items:center}
+@media(hover:hover){.it>button:hover strong{color:var(--mint)}}
+.it .k{font-size:15px;color:var(--sub);grid-column:1}
+.it strong{font-size:clamp(20px,5.4vw,25px);letter-spacing:-.03em;line-height:1.3;grid-column:1;transition:color .2s;display:flex;align-items:center;gap:10px}
+.it strong small{font-size:.66em;font-weight:500;color:var(--sub);margin:0 3px 0 2px}
+.it .x{grid-area:1/2/3/3;width:18px;height:18px;position:relative;justify-self:end}
+.it .x::before,.it .x::after{content:"";position:absolute;left:0;top:8px;width:18px;height:2px;background:#fff;transition:transform .35s var(--ease)}
+.it .x::after{transform:rotate(90deg)}
+.it [aria-expanded=true] .x::after{transform:rotate(0)}
+.bd{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility .45s}
+.bd>div{overflow:hidden}
+.open .bd{grid-template-rows:1fr;visibility:visible}
+.bd p{margin-bottom:14px}.bd .rc{margin-bottom:16px}
+.ba{border-left:0;display:grid;gap:12px;margin-bottom:16px}.ba .b{color:var(--sub)}.ba .a{font-weight:600}
+.ba em{font-style:normal;background:#8fe3cf47;box-shadow:inset 0 -2px #8fe3cf;padding:1px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.ba .hl{font-weight:400;margin:8px 0 0}
+.paper{background:#fff;color:#0b0b0d;padding:20px 18px;margin-bottom:20px}
+.paper p{font-size:18px;font-weight:600;line-height:1.7;margin:8px 0 16px;white-space:pre-line}
+.paper em{font-style:normal;background:#dff6ef;padding:1px 4px}
+.paper button{background:#0b0b0d;color:#fff;text-align:center;font-weight:700}
+.book .by{grid-column:1/-1}@media(min-width:560px){.book .cv{grid-row:1/3}.book>div:nth-child(2){align-self:end}.book .by{grid-column:2;align-self:start}}
+blockquote{font-size:clamp(20px,5.2vw,26px);line-height:1.5;font-weight:700;letter-spacing:-.025em}
+.book{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr);gap:22px;align-items:center;margin:26px 0 20px}
+.cv img{width:100%;display:block}
+.ph{aspect-ratio:145/210;border:1px solid #fff;background:#08080a;color:#fff;padding:12px;font-weight:800;font-size:18px;line-height:1.3;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.ph span{font-size:13px;font-weight:500}
+.sts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sts a{background:#fff;height:60px;display:grid;place-items:center;padding:0 8px;transition:transform .25s var(--ease)}
+.sts a:hover{transform:translateY(-3px)}
+.sts img{max-width:100%;height:26px;object-fit:contain}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:44px}
+.acts button{text-align:center}.acts .w{grid-column:1/-1}
+#msg{min-height:24px;margin-top:12px;text-align:center}
+.who h3{margin:26px 0 10px;font-size:17px}.who .opts{margin-top:0;gap:8px}.tri{grid-template-columns:repeat(3,minmax(0,1fr))}.who .opts button{min-height:50px;padding:10px;text-align:center;font-size:16px}
+#wj{display:flex;justify-content:space-between;align-items:center;color:var(--sub)}#wj.on{color:#fff;border-color:#fff;background:#1b1b21;font-weight:600}
+#wj i{width:9px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px)}
+.who .go{margin-top:28px}.who .note{margin-top:14px;font-size:14px}
+dialog{border:1px solid #55555f;background:#111114;color:#fff;padding:0;width:min(520px,94vw);height:min(660px,86svh);max-height:none;border-radius:0}
+dialog[open]{display:flex;flex-direction:column;animation:rise .35s var(--ease) both}
+dialog::backdrop{background:#000c}
+.jh{display:grid;grid-template-columns:minmax(0,1fr) 52px;border-bottom:1px solid var(--line)}
+.jh input{font:inherit;color:#fff;background:none;border:0;padding:0 18px;height:58px;outline:0;border-radius:0;-webkit-appearance:none}.jh input::placeholder{color:#9a9aa5}
+.jh input:focus{box-shadow:inset 0 -2px var(--mint)}
+.jh button{border:0;padding:0;text-align:center;font-size:26px}
+#jl{overflow-y:auto;padding:4px 18px 24px;flex:1;outline:0}#jl h3{font-size:15px;color:var(--sub);margin:20px 0 10px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{width:auto;min-height:44px;padding:8px 14px;font-size:16px}
+.chips .on{background:#fff;color:#0b0b0d}@media(hover:hover){.chips button:hover{border-color:#fff}}
+/* 도서 광고: 넓은 화면은 오른쪽 플로팅, 좁은 화면은 하단 바 */
+.promo{position:fixed;z-index:20;opacity:0;pointer-events:none;background:#101014;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.promo::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--gr)}
+.promo.on{opacity:1;pointer-events:auto}
+.promo .btn{border:0;background:var(--red);text-align:center;font-weight:700;font-size:15px;min-height:44px;padding:10px 12px}
+.promo .btn:hover{background:#c40010}
+.promo .c{font-weight:700;letter-spacing:-.02em;transition:opacity .3s}.promo .c.f{opacity:0}
+.promo .t{font-size:13px;color:var(--sub);line-height:1.4}
+.promo button{position:absolute;border:0;padding:0;width:44px;min-height:44px;text-align:center;font-size:20px;color:var(--sub)}
+@media(min-width:1240px){
+.promo{width:228px;right:max(24px,calc((100vw - 680px)/2 - 280px));top:50%;transform:translateY(-44%);padding:22px 18px 18px;border:1px solid var(--line)}
+.promo.on{transform:translateY(-50%)}
+.promo button{display:none}
+.promo .cv{width:122px;margin:12px auto 16px}
+.promo .c{font-size:17px;line-height:1.45;min-height:74px}
+.promo .t{margin:6px 0 14px}
+body.ad main{padding-bottom:72px}}
+@media(max-width:1239px){
+.promo{inset:auto 0 0;transform:translateY(100%);padding:14px 50px calc(12px + env(safe-area-inset-bottom,0px)) 16px;display:flex;align-items:center;justify-content:center;gap:12px}
+.promo.on{transform:none}
+.promo .nw{display:none}
+.promo .cv{width:44px;flex:none}.promo .ph{font-size:0;padding:0}.promo .ph span{display:none}
+.promo .tx{flex:0 1 440px}
+.promo .c{font-size:15px;line-height:1.35}.promo .c br{display:none}
+.promo .btn{width:auto;flex:none}.promo .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.promo button{right:4px;top:50%;margin-top:-20px}}
+@media(max-width:400px){.two{gap:8px}.two button{padding:10px 12px;font-size:16px}.tabs{gap:7px}.book{grid-template-columns:104px minmax(0,1fr);gap:16px}.ph{font-size:15px;padding:10px}.facts{gap:18px}}
+</style>
+</head>
+<body>
+<div id="wire" aria-hidden="true"></div>
+<main id="app"></main>
+<aside class="promo" id="promo" aria-label="도서 안내" hidden>
+  <div class="nw s">이 테스트의 바탕이 된 책</div>
+  <div class="cv" data-cv></div>
+  <div class="tx"><p class="c" id="pc"></p><p class="t" id="pt"></p></div>
+  <a class="btn" id="pa" target="_blank" rel="noopener">자세히 보기</a>
+  <button id="px" aria-label="광고 닫기, 오늘 하루 표시하지 않음">×</button>
+</aside>
+<dialog id="dlg" aria-label="직종 고르기"><div class="jh"><input id="jq" type="search" placeholder="직종 검색 (예: 마케팅)" aria-label="직종 검색" autocomplete="off"><button id="shut" aria-label="닫기">×</button></div><div id="jl" tabindex="-1"></div></dialog>
+<script>
+{
+/* ═════════ 바꿔 쓰는 곳 ═════════ */
+const BOOK={
+  title:'일 잘하는 사람의 AI 문해력', sub:'AI 시대 성과를 만드는 일머리의 기술', author:'송숙희', pub:'교보문고',
+  cover:'assets/book_cover.jpg',
+  stores:[
+    {id:'kyobo', n:'교보문고',logo:'assets/ci_kyobo.png', url:'https://product.kyobobook.co.kr/detail/S000222257337'},
+    {id:'yes24', n:'예스24',  logo:'assets/ci_yes24.png', url:'https://www.yes24.com/product/goods/207052103'},
+    {id:'aladin',n:'알라딘',  logo:'assets/ci_aladin.png',url:'https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410586138'}]
+};
+/* AI 로고: 아래 이름의 png를 assets 폴더에 넣으면 자동으로 표시됩니다 */
+const LOGO={'챗GPT':'ai_chatgpt','제미나이':'ai_gemini','클로드':'ai_claude','코파일럿':'ai_copilot','퍼플렉시티':'ai_perplexity','감마':'ai_gamma','캔바':'ai_canva','미드저니':'ai_midjourney','힉스필드':'ai_higgsfield','수노':'ai_suno','피클':'ai_pickle'};
+/* 광고 문구 */
+const PROMO=['AI를 쓸수록 <br>왜 더 바빠질까?','AI 협업이 왜 <br>성과로 안 이어질까?','이제는 AI 조종자로 <br>거듭나야 한다'];
+/* 집계 서버(Firebase): 값을 넣으면 유형별 참여 수와 서점 클릭 수를 숫자로만 모읍니다. 비워 두면 꺼집니다 */
+const NAME=`&lt;${BOOK.title}&gt;`;
+const FIREBASE={apiKey:'',authDomain:'',projectId:'',appId:''};
+
+/* ═════════ 문항 ═════════ */
+const AIS=['챗GPT','제미나이','클로드','코파일럿','퍼플렉시티','감마','캔바','미드저니','힉스필드','수노','피클','그 밖의 AI'];
+/* t: 선택지, r: 추천 AI 두 개(이미 쓰고 있으면 두 번째가 나옵니다) */
+const JOBS=[
+ {t:'바이브 코딩',r:[['클로드','코드 작성에 강점이 있고, 만들 화면을 말로 설명하며 고쳐 나가기 좋습니다.'],['챗GPT','막힌 부분을 물으며 다른 해법을 비교할 때 유용합니다.']]},
+ {t:'문서 작성',r:[['클로드','긴 글의 흐름을 잡고 문장을 다듬는 작업에 적합합니다.'],['챗GPT','초안을 여러 방향으로 뽑아 비교할 때 유용합니다.']]},
+ {t:'문서 요약',r:[['제미나이','긴 자료의 핵심을 정리하고 구글 문서와 이어서 쓰기 편리합니다.'],['클로드','긴 문서를 통째로 읽히고 정리하는 작업에 적합합니다.']]},
+ {t:'자료 조사·검색',r:[['퍼플렉시티','답변에 출처 링크가 붙어 원문을 바로 확인할 수 있습니다.'],['제미나이','구글 검색과 연결되어 최신 정보를 찾기 편리합니다.']]},
+ {t:'아이디어·기획',r:[['챗GPT','생각을 주고받으며 여러 방향의 아이디어를 빠르게 넓힐 수 있습니다.'],['클로드','흩어진 생각을 기획안의 흐름으로 정리하기 좋습니다.']]},
+ {t:'발표 자료 제작',r:[['감마','핵심 내용만 입력하면 슬라이드 초안을 구성합니다.'],['캔바','템플릿 안에서 디자인까지 바로 다듬을 수 있습니다.']]},
+ {t:'이미지·디자인 작업',r:[['캔바','만든 이미지에 글자와 로고를 얹어 바로 완성할 수 있습니다.'],['미드저니','분위기와 미감을 살린 이미지가 필요할 때 적합합니다.']]},
+ {t:'영상 제작',r:[['힉스필드','여러 영상 모델을 한곳에서 비교하며 만들 수 있습니다.'],['캔바','만든 장면을 템플릿에 얹고 자막을 넣어 마무리하기 좋습니다.']]},
+ {t:'음악·작곡',r:[['수노','가사와 분위기를 입력하면 보컬이 있는 곡을 완성합니다.'],['챗GPT','가사 초안과 곡의 콘셉트를 다듬을 때 유용합니다.']]},
+ {t:'엑셀·데이터 정리',r:[['코파일럿','엑셀 등 MS 오피스 안에서 바로 사용할 수 있습니다.'],['챗GPT','파일을 올리고 말로 분석을 요청할 수 있습니다.']]},
+ {t:'메일 작성',r:[['챗GPT','상황을 설명하면 어조를 바꿔 가며 작성합니다.'],['제미나이','지메일과 이어서 쓰기 편리합니다.']]},
+ {t:'번역',r:[['챗GPT','직역 대신 상황과 읽는 사람에 맞춘 번역을 요청할 수 있습니다.'],['제미나이','구글 문서와 이어서 번역하기 편리합니다.']]},
+ {t:'재무·회계·세무',r:[['코파일럿','엑셀 자료를 바로 다룰 수 있습니다. 금액은 원본과 한 번 더 대조하는 것이 좋습니다.'],['챗GPT','복잡한 규정과 계산 과정을 쉽게 풀어 설명받을 수 있습니다. 최종 판단은 전문가 확인이 필요합니다.']]},
+ {t:'법률·계약 검토',r:[['퍼플렉시티','관련 규정을 출처와 함께 찾을 수 있습니다. 최종 판단은 전문가 확인이 필요합니다.'],['클로드','긴 계약서의 조항을 비교하고 정리하기 좋습니다. 최종 판단은 전문가 확인이 필요합니다.']]},
+ {t:'그 밖의 업무',r:[['챗GPT','업무를 가리지 않고 폭넓게 활용할 수 있습니다.'],['제미나이','구글 서비스와 이어서 폭넓게 활용할 수 있습니다.']]}
+];
+/* 직종: [묶음, 검색에만 쓰는 말, 직종 목록]. 자유롭게 더하거나 빼도 됩니다 */
+const WORK=[
+ ['경영·사무','회사원 사무직 직장인','경영·전략기획,사업개발,총무,인사·채용,사내 교육·HRD,재무·회계,세무,감사·내부통제,구매·자재,비서,일반 사무,무역 사무'],
+ ['마케팅·홍보','마케터 광고 AE','마케팅 기획,브랜드 마케팅,콘텐츠 마케팅,퍼포먼스 마케팅,홍보·PR,광고 기획,카피라이터,상품기획·MD'],
+ ['영업·판매·상담','영업사원 세일즈 판매원 상담원 콜센터','국내 영업,해외 영업,기술 영업,영업 관리,매장 판매,유통·도매,고객 상담·CS'],
+ ['IT·개발','개발자 프로그래머 엔지니어 기획자 코딩','서비스 기획·PM,프론트엔드 개발,백엔드 개발,앱 개발,게임 개발,데이터 분석,데이터 엔지니어링,AI·머신러닝,인프라·클라우드,정보 보안,QA·테스트,전산·IT 지원'],
+ ['디자인','디자이너','UX·UI 디자인,그래픽·편집 디자인,브랜드 디자인,영상·모션 디자인,제품·산업 디자인,패션 디자인,공간·인테리어 디자인,일러스트·웹툰'],
+ ['출판·미디어·콘텐츠','편집자 에디터 피디 유튜버 언론','출판 편집,출판 마케팅,작가,번역·통역,기자,방송·영상 PD,방송 작가,영상 편집,크리에이터,사진'],
+ ['음악·공연·예술','음악가 가수 작곡가 배우 화가 예술가','작곡·프로듀싱,연주·보컬,배우·공연,미술,전시·문화 기획'],
+ ['교육·연구','선생님 강사 연구원 교직','유치원·보육 교사,초·중·고 교사,교수·대학 강사,학원·과외 강사,기업 강사·코치,이공계 연구,인문·사회 연구'],
+ ['의료·보건·복지','병원 간호 의료인','의사,치과의사·한의사,간호사,약사,의료기사·치료사,병원 행정,요양·간병,사회복지사,심리 상담'],
+ ['법률·세무·공공','법조인 전문직 공직 공무원','변호사,법무사,노무사,변리사,세무사,회계사,행정 공무원,공공기관,경찰,소방,군인'],
+ ['금융·부동산','은행원 증권사 보험설계사 공인중개사','은행,증권·투자,보험,카드·핀테크,부동산'],
+ ['제조·엔지니어링','공장 엔지니어 기술자 연구개발','생산·제조,품질 관리,설비·공정,기계 설계,전기·전자,반도체·디스플레이,화학·소재,자동차·조선,바이오·제약'],
+ ['건설·환경','건축가 현장 시공','건축 설계,토목·시공,현장 관리·감리,안전 관리,환경·에너지'],
+ ['운송·물류','택배 기사 운전 배달','물류·SCM,운전·배송,항공,해운'],
+ ['서비스·생활','요리사 바리스타 미용사 트레이너','요리·제과,카페·외식,호텔·관광,미용·뷰티,스포츠·피트니스,반려동물,시설 관리·청소·경비'],
+ ['농림·어업','농부 어부','농업·축산,임업,어업'],
+ ['대표·자영업·프리랜서','사장 창업 CEO','대표·임원,스타트업 창업,자영업,프리랜서'],
+ ['학생·그 밖','','대학생·대학원생,취업 준비,주부,휴직·은퇴,그 밖의 직종']
+].map(([g,k,l])=>({g,k,l:l.split(',')}));
+/* 직종별 검색 별칭: 소문자, 띄어쓰기로 구분 */
+const ALIAS={'출판 편집':'편집자 에디터 editor','마케팅 기획':'기획자','광고 기획':'기획자 ae','전시·문화 기획':'기획자 큐레이터','요리·제과':'셰프 쉐프 chef 조리사 제빵 파티시에','스포츠·피트니스':'트레이너 pt','카페·외식':'바리스타','미용·뷰티':'미용사 헤어 네일','인사·채용':'hr hrm 인사팀 리크루터','사내 교육·HRD':'hr 에이치알디','경영·전략기획':'기획자 전략 cso','사업개발':'bd bizdev','재무·회계':'경리 회계팀 재무팀','총무':'ga','퍼포먼스 마케팅':'그로스 growth','콘텐츠 마케팅':'sns 소셜','홍보·PR':'피알 언론홍보','상품기획·MD':'엠디 머천다이저 vmd','카피라이터':'copywriter','고객 상담·CS':'씨에스 cx 고객센터','영업 관리':'sales','국내 영업':'sales','해외 영업':'sales','서비스 기획·PM':'po 피엠 피오 프로덕트매니저 기획자 pmo','프론트엔드 개발':'fe frontend 퍼블리셔 웹개발 풀스택','백엔드 개발':'be backend 서버 웹개발 풀스택','앱 개발':'ios android 안드로이드','데이터 분석':'da 데이터분석가','데이터 엔지니어링':'de dba 디비','AI·머신러닝':'ml 인공지능 딥러닝','인프라·클라우드':'devops sre 데브옵스','QA·테스트':'큐에이 테스터','전산·IT 지원':'아이티 전산팀 se','UX·UI 디자인':'uiux ui ux 유아이 유엑스 웹디자인 웹디자이너','영상·모션 디자인':'모션그래픽','방송·영상 PD':'피디 프로듀서 producer 연출','크리에이터':'유튜버 creator 인플루언서 bj','영상 편집':'편집자 영상편집자','작곡·프로듀싱':'프로듀서 작곡가 producer dj','이공계 연구':'rd rnd 연구원','인문·사회 연구':'연구원','행정 공무원':'공무원','회계사':'cpa','생산·제조':'생산직','물류·SCM':'에스씨엠','대표·임원':'ceo cto cfo 씨이오 대표이사','호텔·관광':'호텔리어','간호사':'rn 간호조무사','스타트업 창업':'창업자 founder'};
+const SEX=['여성','남성'],AGE=['20대 이하','30대','40대','50대','60대','70대 이상'];
+/* [표시 문구, 계산값]  BEFORE·FIX는 시간, AFTER는 처리 시간 배율, TIMES는 연간 횟수 */
+const BEFORE=[['30분 이내',.5],['1~2시간',1.5],['반나절',4],['하루',8],['2~3일',20],['일주일 이상',40],['AI 없이는 할 수 없던 업무',null]];
+const AFTER=[['거의 걸리지 않을 만큼 단축',.1],['크게 단축',.3],['절반 정도로 단축',.5],['조금 단축',.8],['개선되지 않음',1],['오히려 늘어남',1.3]];
+const FIX=[['수정 사항 없음',0],['30분 이내',.5],['1시간 이내',1],['2시간 이내',2],['반나절 정도',4],['1~2일 정도',12]];
+const TIMES=[['거의 매일',240],['매주 2~3회',125],['매주 1회',50],['한 달에 2~3회',30],['한 달에 1회',12],['1년 중 손에 꼽을 정도',4]];
+/* 'AI 없이는 할 수 없던 업무'를 고른 사람에게만 묻는 두 가지 */
+const SELF=[['하루',8],['2~3일',20],['일주일',40],['2주',80],['한 달 이상',160]];
+const MADE=[['1시간 이내',1],['반나절',4],['하루',8],['2~3일',20],['일주일 이상',40]];
+const YEAR=2000;   // 연간 근무 시간(주 40시간 × 50주). 계산이 이 값을 넘으면 횟수를 줄여 잡습니다
+/* 리커트 척도: 왼쪽 1점 → 오른쪽 5점 */
+const AGREE=['전혀 아니다','아니다','보통이다','그렇다','매우 그렇다'],HAPPY=['매우 불만족','불만족','보통','만족','매우 만족'];
+/* 3부: AI를 쓰지 않을 때의 기본 문해력 네 가지 힘 */
+const BASIC=[{n:'읽기',h:'AI 도움 없이 긴 문서를 읽을 때, 핵심을 한 번에 파악하나요?'},{n:'이해',h:'상사나 동료에게 업무 지시를 받으면, 의도를 바로 이해하나요?'},{n:'생각',h:'AI 도움 없이 회의 내용을 한 줄로 정리할 수 있나요?'},{n:'표현',h:'상사나 동료에게 보고할 때, 하고 싶은 말을 빠짐없이 전달하나요?'}];
+/* 4부: DRIVE 단계별 한 문항. 답(1~5) × 4 = 20점 만점 */
+const HABIT=[{s:'D',h:'당신은 AI에게 업무를 요청하기 전에 목적을 명확하게 정하고 있나요?'},{s:'R',h:'업무 배경과 상황을 AI에게 함께 알려주나요?'},{s:'I',h:'원하는 형식과 분량을 구체적으로 지시하나요?'},{s:'V',h:'AI가 쓴 숫자와 출처를 직접 확인하나요?'},{s:'E',h:'AI로 결과물을 완성한 뒤, 이를 실행에 옮길 담당자와 마감일까지 정하나요?'}];
+const LEVEL=[[80,'AI를 부릴 줄 아는 단계'],[60,'웬만한 일은 AI로 처리하는 단계'],[40,'잘 되는 날과 안 되는 날이 섞이는 단계'],[0,'사고 순서부터 익혀야 하는 단계']];
+const PARTS=['올해의 기록','시간 정산','평소의 나','AI와 일하는 나'];
+const none=a=>BEFORE[a.b][1]===null;
+const Q=[
+ {p:0,who:1},
+ {p:0,k:'ai',h:'올해 가장 많이 사용한 AI는 무엇인가요?',o:AIS,logo:1},
+ {p:0,k:'job',h:'AI와 가장 많이 함께 해결했던 업무는 무엇인가요?',o:JOBS.map(j=>j.t),two:1},
+ {p:1,k:'b',base:1,h:'AI 활용 전, 기준 업무에 걸렸던 시간은 어느 정도였나요?',d:'처음부터 완성까지 걸린 전체 시간으로 골라 주세요.',o:BEFORE.map(x=>x[0])},
+ {p:1,k:'w',base:1,skip:none,h:'AI 활용 후 업무 처리 시간이 얼마나 개선되었나요?',d:'수정하는 시간은 다음 질문에서 따로 확인합니다.',o:AFTER.map(x=>x[0]),hint:(a,n)=>'약 '+hm(BEFORE[a.b][1]*AFTER[n][1])},
+ {p:1,k:'b2',alt:1,base:1,skip:a=>!none(a),h:'AI 없이 직접 배워서 했다면, 기준 업무를 해내는 데 시간이 얼마나 소요되었을까요?',d:'배우는 시간부터 완성까지, 짐작되는 전체 시간으로 골라 주세요.',o:SELF.map(x=>x[0])},
+ {p:1,k:'w2',alt:1,base:1,skip:a=>!none(a),h:'AI와 함께 기준 업무를 해내는 데는 시간이 얼마나 소요되었나요?',d:'여러 작업으로 나눠 진행했다면 모두 더한 시간으로 골라 주세요. 수정 시간은 다음 질문에서 확인합니다.',o:MADE.map(x=>x[0])},
+ {p:1,k:'x',base:1,h:'AI 활용 시 결과물을 도출한 뒤 다시 수정하는 시간은 어느 정도 소요되나요?',o:FIX.map(x=>x[0])},
+ {p:1,k:'n',base:1,h:'AI를 활용한 기준 업무의 처리 빈도는 어느 정도였나요?',o:TIMES.map(x=>x[0])},
+ {p:1,k:'sat',h:'올해 사용한 AI에 대한 만족도를 평가해주세요',o:HAPPY,lk:1},
+ {p:1,mid:'sum'},
+ ...BASIC.map((x,n)=>({p:2,k:'g'+n,tag:'AI 없이 일할 때',h:x.h,o:AGREE,lk:1})),
+ {p:3,mid:'stat'},
+ ...HABIT.map((x,n)=>({p:3,k:'h'+n,tag:'AI와 일할 때',h:x.h,o:AGREE,lk:1})),
+ {p:3,k:'hit',h:'AI로 만든 결과물에 대해 지적을 받은 일이 있었다면 어떤 지적이었나요?',o:['무엇을 위한 자료인지 분명하지 않다','우리 회사 상황과 맞지 않는다','내용이 일반적이고 구체적이지 않다','숫자나 출처를 다시 확인해야 한다','다음에 무엇을 해야 하는지 알 수 없다','지적받은 적이 없다']},
+ {p:3,k:'code',h:'AI가 도출한 결과물에서 당신이 가장 많이 수정하게 되는 부분은 무엇인가요?',o:['보는 사람에게 맞지 않는 내용과 분위기','뒤섞인 순서와 구성','모호하고 뻔한 표현','다음에 할 일이 빠진 마무리','요청한 사항과 전혀 다른 결과물이 나온다','고치지 않고 그대로 사용한다']}
+];
+const TOTAL=Q.filter(q=>q.k&&!q.alt).length;
+
+/* ═════════ 책 속 개념 ═════════ */
+const KEYS=['D','R','I','V','E'];
+const ST={
+ D:{e:'Define',n:'의도확인',q:'이번 일에서 무엇을 이루려 하는가?',t:'AI를 켜기 전에 목표, 독자, 결과물의 형태를 먼저 정하는 단계입니다.'},
+ R:{e:'Recognize',n:'맥락파악',q:'그러려면 어떤 맥락을 고려해야 하나?',t:'확인된 사실과 내 해석, 아직 모르는 것을 나누어 정리하는 단계입니다.'},
+ I:{e:'Instruct',n:'지시·검토',q:'AI에게 무엇을 맡기고 무엇을 결정할 것인가?',t:'AI가 맡을 일과 내가 결정할 일을 나누고, 자료와 함께 지시하는 단계입니다.'},
+ V:{e:'Validate',n:'판단·책임',q:'AI 결과물을 어떻게 검증하고 판단하겠는가?',t:'결과물의 근거를 직접 확인하고 쓸지, 고칠지, 버릴지 정하는 단계입니다.'},
+ E:{e:'Execute',n:'실행·성과',q:'일이 성과로 이어지게 하려면 어떻게 실행하겠는가?',t:'담당자, 기한, 완료 기준을 정해 결과물을 성과로 연결하는 단계입니다.'}
+};
+const FORM={
+ D:'나는 [누구를 위해] [무엇을 이루기 위해] [어떤 결과물]을 [제출 기한]까지 만든다.',
+ R:'확인된 사실은 [사실]이고 내 해석은 [해석]이며 아직 모르는 것은 [미확인 정보]다.',
+ I:'AI가 맡을 일은 [AI의 역할]이고 내가 결정할 일은 [나의 역할]이며 AI에게 제공할 자료는 [자료]다.',
+ V:'판단 기준은 [기준]이고 확인해야 할 리스크는 [리스크]이며 내가 내린 결론은 [결론]이다.',
+ E:'[담당자]가 실제 [실행 완료일]까지 [완료 기준을 충족한 실행 과제]를 수행해 성과를 달성한다.'
+};
+const TYPE={
+ D:{n:'직진 출발형',l:'목적지를 정하기 전에 AI부터 켜는 유형',d:'시작이 빠르고 실행력이 좋습니다. 다만 무엇을 위한 일인지 정하지 않아 결과물을 받은 뒤 방향을 다시 잡는 일이 잦습니다.',
+   tip:'AI를 켜기 전에 한 문장 쓰기',
+   b:'우리 회사에서 전사적으로 AI를 도입하려고 해. 방안을 정리하여 보고서로 만들어줘.',a:'나는 [대표이사와 임원진의 의사결정]을 위해 [3개월 내 실행 가능한 AI 과제 3개를 선정]하고, [예상 비용·기대 성과·담당 부서·일정을 포함한 실행 제안서]를 5쪽 이내로 [이번 주 금요일]까지 제시한다.'},
+ R:{n:'지도 생략형',l:'배경 설명 없이 AI에게 일을 맡기는 유형',d:'목표는 분명합니다. 다만 AI도 상황을 알 것이라 여기고 설명을 건너뛰어, 그럴듯하지만 우리 일과는 맞지 않는 답을 받곤 합니다.',
+   tip:'사실과 짐작을 나눠서 알려주기',
+   b:'최근 고객 이탈률이 급증했어. 원인을 분석해줘.',a:'확인된 사실은 [이번 달 이탈률이 전월 대비 15% 상승]이고, 내 해석은 [특정 채널에서 이탈률이 집중적으로 높아졌을 가능성이 있다는 것]이고, 아직 모르는 것은 [이것이 일시적 변동인지 추세인지]다.'},
+ I:{n:'무한 재시도형',l:'표현만 바꿔 같은 요청을 반복하는 유형',d:'끈기 있게 결과물을 다듬습니다. 다만 필요한 것은 다른 표현이 아니라 실제 자료와 역할 구분인 경우가 많아, 시간이 재요청에 쓰입니다.',
+   tip:'AI의 일과 나의 일 나누기',
+   b:'우리 팀에서 실제로 적용 가능한 AI 활용 아이디어 열두 개를 뽑아줘.',a:'AI가 맡는 것은 [열두 개 과제의 비용·실행 가능성 분류]이고, 내가 결정하는 것은 [경영진에게 제안할 3개 과제와 우선순위]이고, 내가 줄 자료는 [최근 6개월 팀 업무 시간 분석표와 부서 예산 현황]이다.'},
+ V:{n:'무사통과형',l:'그럴듯한 결과물을 그대로 통과시키는 유형',d:'지시하는 데까지는 능숙합니다. 다만 표와 숫자가 잘 정리되어 있으면 안심하고 넘어가, 마지막 확인에서 문제가 드러나곤 합니다.',
+   tip:'판단 기준을 먼저 적어두기',
+   b:'이 세 프로젝트를 이 세 기준으로 비교해서 추천해줘.',a:'이 결정에서 판단 기준은 [30일 내 실행 가능성·고객 체감 속도·비용]이고, 리스크는 [배송추적 실시간화가 물류사 재계약 문제로 30일 내 불가능하다는 점]이다. 결론은 [고객 상담 챗봇 도입을 먼저 추진하는 것]이다.'},
+ E:{n:'마무리 보류형',l:'좋은 결과물이 성과로 이어지기 전에 멈추는 유형',d:'완성도 높은 결과물을 만듭니다. 다만 누가 언제까지 무엇을 하면 끝인지 정하지 않아, 파일은 남고 성과는 흐려지곤 합니다.',
+   tip:'‘완료’의 기준부터 합의하기',
+   b:'IT팀 김 대리가 4월 30일까지 고객 상담 자동화 1차 테스트를 완료한다.',a:'[IT팀 김 대리]가 [4월 30일]까지 [정확도 90%를 넘긴 고객 상담 자동화 1차 테스트]를 완료한다.'},
+ M:{n:'AI 조종자형',l:'의도부터 성과까지 AI를 직접 이끄는 유형',d:'의도를 정하고, 맥락을 챙기고, 결과를 확인해 매듭짓습니다. AI를 다루어 의도한 성과를 만드는 ‘AI 조종자’입니다.',
+   tip:'다섯 문장을 하나의 지시서로'}
+};
+const CODE=[
+ {k:'C',e:'Customize',n:'독자 맞춤화',t:'AI는 이 글을 누가 읽을지 모릅니다. 누구에게나 하는 말을 이 사람에게만 하는 말로 바꾸는 기준입니다.',x:'요청에 읽는 사람의 직책과 그 사람이 결정할 일을 함께 적습니다.'},
+ {k:'O',e:'Organize',n:'정보 구조화',t:'독자가 가장 먼저 알아야 할 것부터 배열하는 기준입니다. 결론이 뒤에 묻히지 않게 합니다.',x:'지시할 내용이 여러 개면 번호를 매겨 단계로 나눕니다.'},
+ {k:'D',e:'Direct',n:'표현 명확화',t:'한 번에 이해되고 두 가지로 읽히지 않게 쓰는 기준입니다.',x:'“정리해줘”보다 “보고서에 바로 쓸 수 있도록 가독성 높게 표로 정리해줘”라고 요청합니다.'},
+ {k:'E',e:'Execute',n:'실행 유도화',t:'읽은 사람이 무엇을 해야 하는지 분명히 쓰는 기준입니다.',x:'요청 끝에 “마지막 문장은 담당자와 기한이 들어간 실행 지침으로 끝내줘”를 붙입니다.'}
+];
+
+/* ═════════ 계산 ═════════ */
+function time(a){
+  const alt=none(a),b=alt?SELF[a.b2][1]:BEFORE[a.b][1],w=alt?MADE[a.w2][1]:b*AFTER[a.w][1],x=FIX[a.x][1],c=w+x,most=TIMES[a.n][1];
+  const n=Math.max(1,Math.min(most,Math.floor(YEAR/(alt?c:Math.max(b,c))))),pct=Math.round((b/c-1)*100);
+  return{alt,b,w,x,c,n,cut:n<most,one:b-c,net:Math.round((b-c)*n),pct,rate:b/c};
+}
+function settle(a){
+  const t=time(a),sc={};HABIT.forEach((h,n)=>sc[h.s]=(a['h'+n]+1)*4);
+  const total=KEYS.reduce((v,k)=>v+sc[k],0),min=Math.min(...KEYS.map(k=>sc[k])),tie=KEYS.filter(k=>sc[k]===min);
+  // 점수가 같으면 가장 자주 받은 지적, 그다음은 앞 단계 순
+  const weak=tie.includes(KEYS[a.hit])?KEYS[a.hit]:tie[0],type=total>=80&&min>=12?'M':weak;
+  const rest=KEYS.filter(k=>k!==weak),top=Math.max(...rest.map(k=>sc[k])),best=rest.filter(k=>sc[k]===top).pop();
+  const basic=BASIC.map((x,n)=>a['g'+n]+1),bavg=basic.reduce((x,y)=>x+y,0)/4,[r1,r2]=JOBS[a.job].r,same=r1[0]===AIS[a.ai];
+  return{t,type,weak,best,sc,total,level:LEVEL.find(l=>total>=l[0])[1],basic,bavg,code:CODE[[0,1,2,3,2,0][a.code]],same,tool:same?r2:r1};
+}
+const hm=h=>h===0?'0분':h<1?Math.round(h*60)+'분':(m=>Math.floor(h+1e-9)+'시간'+(m?' '+m+'분':''))(Math.round((h-Math.floor(h+1e-9))*60));
+const sg=(h,f)=>(h>0?'+':h<0?'−':'')+f(Math.abs(h));
+const num=n=>n.toLocaleString('ko-KR');
+const head=t=>t.pct>900?'+900% 이상':sg(t.pct,n=>num(n)+'%');
+const times=r=>r>10?'10배 이상':(Math.round(r*10)/10).toFixed(1).replace('.0','')+'배';
+function receipt(a){
+  const t=time(a),r=(l,v,c='')=>`<div><span>${l}</span><b class="${c}">${v}</b></div>`;
+  return `<div class="rc">${r('기준 업무',JOBS[a.job].t)}${r(t.alt?'AI 없이 직접 했다면':'AI 활용 전 소요 시간','약 '+hm(t.b))}${r(`AI 활용 후 소요 시간${t.x?`<small>수정 ${hm(t.x)} 포함</small>`:''}`,'약 '+hm(t.c))}${r(t.one<0?'1회당 더 쓴 시간':'1회당 절약한 시간',hm(Math.abs(t.one)),t.one<0?'m':'')}${t.alt?r('올해 해낸 횟수',`약 ${t.n}회`):r(`올해 ${t.net<0?'더 쓴':'절약한'} 시간<small>약 ${t.n}회 기준</small>`,num(Math.abs(t.net))+'시간',t.net<0?'m':'')}<div><span>업무 능률</span><b class="t ${t.pct<0?'m':''}">${head(t)}</b></div>
+<p>${t.pct===0?'같은 시간에 처리하는 업무량이 그대로입니다.':`같은 시간에 처리하는 업무량이 <b>${t.pct>0?times(t.rate)+(t.rate>10?'으로':'로')+' 늘었습니다':Math.abs(t.pct)+'% 줄었습니다'}</b>.`}<small>활용 전 ${hm(t.b)} ÷ 활용 후 ${hm(t.c)} <span style="white-space:nowrap;margin:0">= ${t.rate>10?'10배 이상':(Math.round(t.rate*100)/100)+'배'}</span></small></p></div>`;
+}
+
+/* ═════════ 회로 그림 ═════════ */
+const GR='<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="110"><stop stop-color="#b9a5f5"/><stop offset=".5" stop-color="#83c6f2"/><stop offset="1" stop-color="#8fe3cf"/></linearGradient><linearGradient id="h" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="220" y2="150"><stop stop-color="#b9a5f5"/><stop offset=".5" stop-color="#83c6f2"/><stop offset="1" stop-color="#8fe3cf"/></linearGradient></defs>';
+const wire=(d,ws,g='g')=>ws.map((w,i)=>`<path pathLength="1" d="${d}" fill="none" stroke="${i%2?'#08080a':`url(#${g})`}" stroke-width="${w}"/>`).join('');
+const dots=(x,y,v,o=[-8,-4,0,4,8])=>o.map(k=>`<circle cx="${x+(v?k:0)}" cy="${y+(v?0:k)}" r="2" fill="#fff"/>`).join('');
+function year(){
+  const W=[23,20,13,10,3],P={2:'M0 0H46L60 14V36L46 50H14L0 64V100H60',0:'M30 0H46L60 14V86L46 100H14L0 86V14L14 0H30',6:'M60 0H14L0 14V86L14 100H46L60 86V64L46 50H22'},E={2:[[0,0],[60,100]],0:[],6:[[60,0],[22,50]]};
+  return `<svg class="art" viewBox="-4 0 360 134" role="img" aria-label="회로선으로 그린 2026">${GR}`+[2,0,2,6].map((n,i)=>{const x=14+i*88,m=c=>c.replace(/([MHLV])([^MHLVZ]*)/g,(_,c,v)=>{const p=v.trim().split(/\s+/).map(Number);return c==='H'?c+(p[0]+x):c==='V'?c+(p[0]+17):c+(p[0]+x)+' '+(p[1]+17)});
+    return wire(m(P[n]),W)+E[n].map(([a,b])=>dots(a+x,b+17,0,[-10.7,-5.8,0,5.8,10.7])).join('')}).join('')+'</svg>';
+}
+/* 유형별 그림 */
+const W2=[17,14.6,9.4,7,2.4],red='stroke="#ff5562" stroke-width="4" fill="none"';
+const PIC={
+ // 곧게 뻗은 화살표와 지나쳐 버린 목적지
+ D:()=>wire('M8 104H182',W2,'h')+dots(8,104)+`<path d="M152 72L198 104L152 136" stroke="#fff" stroke-width="7" fill="none"/><path pathLength="56" style="stroke-dasharray:4 3;animation:none" d="M96 80C84 62 76 54 76 42A20 20 0 0 1 116 42C116 54 108 62 96 80Z" ${red}/><text x="96" y="51" fill="#ff5562" font-size="24" font-weight="800" text-anchor="middle">?</text>`,
+ // 접힌 지도 위 끊긴 경로와 사선
+ R:()=>wire('M30 80V40L83 24L137 40L190 24V118L137 134L83 118L30 134V80',W2.slice(2),'h')+wire('M83 26V116',[3],'h')+wire('M137 42V132',[3],'h')+`<path style="stroke-dasharray:7 6" d="M44 116L62 98L98 104L124 84L160 96" stroke="#fff" stroke-width="4" fill="none"/><path d="M164 92C154 78 148 72 148 62A16 16 0 0 1 180 62C180 72 174 78 164 92Z" fill="#fff"/><circle cx="164" cy="62" r="6" fill="#08080a"/><path d="M20 10L200 144" stroke="#08080a" stroke-width="15"/><path d="M20 10L200 144" stroke="#ff5562" stroke-width="6"/>`,
+ // 무한대 기호로 도는 화살표
+ I:()=>wire('M110 75L144 41H174L200 65V85L174 109H144L76 41H46L20 65V85L46 109H76Z',W2,'h')+wire('M88 53L132 97',W2,'h')+`<path d="M98 20l20 21-20 21" transform="translate(52 0)" stroke="#ff5562" stroke-width="6" fill="none"/><path d="M118 88l-20 21 20 21" transform="translate(-42 0)" stroke="#ff5562" stroke-width="6" fill="none"/>`,
+ // 확인 없이 도장이 찍힌 문서
+ V:()=>wire('M46 80V12H126L150 36V138H46V80',W2.slice(2),'h')+`<path d="M66 44H112M66 64H130M66 104H104" stroke="#6b6b78" stroke-width="5"/><path d="M66 84H130" stroke="#ff5562" stroke-width="5"/>`+wire('M92 92L122 122L190 46',[24,21,14,11,4],'h'),
+ // 마지막 한 칸이 비어 있는 고리와 일시정지
+ E:()=>wire('M126 16.5A60 60 0 1 0 168 60',W2,'h')+dots(168,60,1)+dots(126,16.5)+`<path style="stroke-dasharray:6 5" d="M136 20A60 60 0 0 1 164 50" ${red}/><path d="M97 52V98M123 52V98" stroke="#fff" stroke-width="11"/>`,
+ // 운전대
+ M:()=>wire('M110 14A61 61 0 1 1 109.9 14',W2,'h')+wire('M52 70H94',W2,'h')+wire('M168 70H126',W2,'h')+wire('M110 132V92',W2,'h')+'<circle cx="110" cy="75" r="20" fill="#fff"/><circle cx="110" cy="75" r="7" fill="#08080a"/>'
+};
+const pic=k=>`<svg class="art" viewBox="0 0 220 150" role="img" aria-label="${TYPE[k].n}을 나타내는 그림">${GR}${PIC[k]()}</svg>`;
+document.getElementById('wire').innerHTML=`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${['M-20 180H180L300 300V620L220 700V1020','M-20 230H160L250 320V600L170 680V1020','M1620 120H1480L1360 240V520L1440 600V1020','M1620 170H1500L1410 260V500L1490 580V1020'].map(d=>`<path d="${d}" fill="none" stroke="#26262d" stroke-width="2"/>`).join('')}${['M-20 180H180L300 300V620L220 700V1020','M1620 120H1480L1360 240V520L1440 600V1020','M-20 230H160L250 320V600L170 680V1020','M1620 170H1500L1410 260V500L1490 580V1020'].map(d=>`<path class="p" pathLength="1" d="${d}" fill="none" stroke="#83c6f2" stroke-width="2"/>`).join('')}</svg>`;
+
+/* ═════════ 공통 ═════════ */
+const $=s=>document.querySelector(s),app=$('#app'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let i=-1,A={},R=null,busy=false,run=0;
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+function show(html,cls='in'){
+  busy=true;run++;app.classList.add('out');
+  setTimeout(()=>{app.innerHTML=`<div class="${cls}">${html}</div>`;app.classList.remove('out');scrollTo(0,0);busy=false;covers(app);logos(app);const t=app.querySelector('[tabindex="-1"]');if(t)t.focus({preventScroll:true})},calm?0:180);
+}
+const covers=r=>r.querySelectorAll('[data-cv]').forEach(d=>{d.innerHTML=`<img src="${BOOK.cover}" alt="《${BOOK.title}》 표지">`;const m=d.firstChild;m.onerror=()=>{if(!m.dataset.j){m.dataset.j=1;m.src=BOOK.cover.replace('.jpg','.png')}else d.innerHTML=`<div class="ph">${BOOK.title}<span>${BOOK.author} 지음</span></div>`}});
+const logo=n=>`<i class="lg" aria-hidden="true"><span>${n==='그 밖의 AI'?'+':n[0]}</span>${LOGO[n]?`<img src="assets/${LOGO[n]}.png" alt="">`:''}</i>`;
+const logos=r=>r.querySelectorAll('.lg img').forEach(m=>{const x=()=>m.remove();m.onerror=x;if(m.complete&&!m.naturalWidth)x()});
+const link=(s,m)=>{const u=BOOK.stores.find(x=>x.id===s).url;return u+(u.includes('?')?'&':'?')+`utm_source=ai2026&utm_medium=${m}`+(R&&m==='result'?'&utm_content='+R.type:'')};
+
+/* 집계 서버 */
+let fb=null;
+async function bump(o){
+  if(!FIREBASE.apiKey)return null;
+  try{
+    fb=fb||(async()=>{const[a,f]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js')]);const db=f.getFirestore(a.initializeApp(FIREBASE));return{f,ref:f.doc(db,'stats','ai2026')}})();
+    const{f,ref}=await fb,inc=x=>typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,inc(v)])):f.increment(x);
+    await f.setDoc(ref,inc(o),{merge:true});return{f,ref}
+  }catch(e){return null}
+}
+
+/* 도서 광고 */
+const pr=$('#promo');let pT,pR,pi=0;
+$('#pt').textContent=`${BOOK.title}, ${BOOK.author}`;$('#pc').innerHTML=PROMO[0];$('#pa').href=link('kyobo','promo');covers(pr);
+$('#pa').onclick=()=>bump({click:{promo:1}});
+const wide=()=>matchMedia('(min-width:1240px)').matches;
+const muted=()=>{try{return !wide()&&+localStorage.getItem('ai2026-ad')>Date.now()}catch(e){return false}};
+function adOn(){if(pT||pr.classList.contains('on')||muted())return;pT=setTimeout(()=>{pr.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{pr.classList.add('on');document.body.classList.add('ad')}));pR=setInterval(()=>{const c=$('#pc');c.classList.add('f');setTimeout(()=>{c.innerHTML=PROMO[pi=(pi+1)%PROMO.length];c.classList.remove('f')},300)},7000)},4200)}
+function adOff(){clearTimeout(pT);clearInterval(pR);pT=null;pr.classList.remove('on');document.body.classList.remove('ad');setTimeout(()=>{if(!pr.classList.contains('on'))pr.hidden=true},500)}
+$('#px').onclick=()=>{adOff();try{localStorage.setItem('ai2026-ad',Date.now()+864e5)}catch(e){}};
+
+/* ═════════ 화면 ═════════ */
+function intro(){
+  adOff();const s=store('ai2026f');i=-1;
+  show(`${year()}<h1>나의 AI 연말결산</h1><p>올해 AI로 내 업무 능률은 얼마나 올랐을까요?<br>나의 AI 활용 유형과 함께 확인해 보세요.</p><div class="facts"><span><b>${TOTAL}</b>문항</span><span><b>2</b>분 내외</span><span><b>6</b>가지 유형</span></div><button class="go" data-new>결산 시작하기</button>${s&&s.i>0?'<button data-resume style="text-align:center">이어서 진행하기</button>':''}<small>이름이나 연락처는 받지 않습니다.</small>`,'in intro');
+}
+function step(){
+  const q=Q[i];store('ai2026f',{i,A});adOn();
+  const seg=PARTS.map((_,p)=>{const l=Q.map((x,n)=>x.p===p?n:-1).filter(n=>n>=0);return `<i style="--v:${p<q.p?1:p>q.p?0:l.indexOf(i)/l.length}"></i>`}).join('');
+  const top=`<div class="top"><div><button data-back>이전</button><span class="pt">${q.who?'시작하기 전에':`<b>${q.p+1}부</b>${PARTS[q.p]}`}</span></div><div class="seg" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="${Q.length}" aria-valuenow="${i}">${seg}</div></div>`;
+  if(q.who){const w=A.who=A.who||{},ch=(k,l)=>l.map(t=>`<button data-w="${k}" data-v="${t}" class="${w[k]===t?'on':''}" aria-pressed="${w[k]===t}">${t}</button>`).join('');
+    return show(top+`<div class="q who"><h2 tabindex="-1">어떤 일을 하고 있나요?</h2><p>선택 항목입니다. 건너뛰어도 결과를 볼 수 있습니다.</p>
+<h3>직종</h3><button data-pick id="wj" class="${w.job?'on':''}"><span>${w.job||'직종을 검색하거나 골라 주세요'}</span><i></i></button>
+<h3>성별</h3><div class="opts two">${ch('sex',SEX)}</div><h3>연령대</h3><div class="opts tri">${ch('age',AGE)}</div>
+<button class="go" data-next id="wn">${w.job||w.sex||w.age?'다음':'건너뛰기'}</button><p class="s note">선택한 내용과 결과는 이름 없이 숫자로만 집계합니다. 이 설문의 통계를 내는 데만 사용하며, 다른 목적으로 쓰지 않습니다.</p></div>`)}
+  if(q.mid==='sum'){const t=time(A);
+    return show(top+`<div class="mid"><h2 tabindex="-1">나의 AI 업무 정산서</h2><p style="margin-top:-12px">${t.pct>0?(t.alt?'할 수 없던 업무까지 해내며 능률이 올랐습니다.':'AI를 활용해 업무 능률이 올랐습니다.'):t.pct<0?'수정 시간까지 더하니 시간이 더 들었습니다.':'업무에 드는 시간은 그대로였습니다.'}</p>${receipt(A)}<p class="s">업무 능률은 같은 시간에 처리하는 업무량으로, 노동생산성(산출량 ÷ 투입 시간) 계산법을 따랐습니다. 고른 답을 바탕으로 한 추정치입니다.${t.cut?' 횟수는 연간 근무 시간을 넘지 않도록 조정했습니다.':''}</p><button class="go" data-next>다음</button></div>`)}
+  if(q.mid==='stat') return show(top+`<div class="mid"><b class="n">31.6%</b><h2 tabindex="-1">직장인이 AI를 쓰며 가장 지치는 순간 1위는 ‘답변 검증’</h2><p>나는 AI와 어떻게 일하고 있을까요? 다섯 단계로 확인합니다.</p><button class="go" data-next>다음</button><small>직장인 5,284명 블라인드 설문, 중앙일보 2026.5.28.</small></div>`);
+  const lk=q.lk;
+  show(top+`<div class="q ${lk?'lkq':''}">${q.base?`<span class="base">기준 업무: ${JOBS[A.job].t}</span>`:q.tag?`<span class="base">${q.tag}</span>`:''}<h2 tabindex="-1">${q.h}</h2>${q.d?`<p>${q.d}</p>`:''}<div class="opts ${lk?'lk':q.logo?'lgs':q.two?'two':''}">${q.o.map((t,n)=>`<button data-a="${n}" class="${A[q.k]===n?'on':''}">${lk?`<i></i><span>${t}</span>`:q.logo?`${logo(t)}<span>${t}</span>`:q.hint?`<span>${t}</span><small>${q.hint(A,n)}</small>`:t}</button>`).join('')}</div></div>`);
+}
+/* 분석 화면: 퍼센트가 오르는 동안 DRIVE를 한 단계씩 보여 줍니다 */
+function analyze(){
+  adOff();R=settle(A);
+  show(`<p class="st" id="as" role="status">응답을 분석하고 있습니다</p><div class="pn" aria-hidden="true"><b id="pn">0</b>%</div><div class="load" role="progressbar" aria-label="분석 진행률"><i id="ld"></i></div>
+<div class="sm"><div class="fig"><div class="bk"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${KEYS.map((_,n)=>`<path d="M4 ${[80,70,56,36,16][n]}H${10+n*20}V100"/>`).join('')}</svg><div data-cv></div></div><div class="dr">${KEYS.map(k=>`<span>${k}</span>`).join('')}</div></div><div class="say" id="sy"></div></div>
+<button class="go" data-result disabled>나의 유형 확인하기</button>`,'in ana');
+  const LONG=calm?1:8500;let t0=0,at=-1,me=0;
+  const tick=t=>{
+    if(!me)me=run;if(run!==me)return;if(!$('#pn')){requestAnimationFrame(tick);return}
+    t0=t0||t;const p=Math.min(100,(t-t0)/LONG*100),n=Math.min(4,Math.floor(p/20));
+    $('#pn').textContent=Math.floor(p);$('#ld').style.width=p+'%';
+    if(n!==at&&p<100){at=n;app.querySelectorAll('.dr span').forEach((e,m)=>e.className=m<n?'ok':m===n?'now':'');app.querySelectorAll('.bk path').forEach((e,m)=>e.classList.toggle('lit',m<=n));$('#sy').innerHTML=`<h3>${ST[KEYS[n]].n} 분석 중</h3><p>${ST[KEYS[n]].t}</p>`}
+    if(p<100){requestAnimationFrame(tick);return}
+    app.querySelectorAll('.dr span').forEach(e=>e.className='ok');$('#as').textContent='분석을 마쳤습니다';$('#sy').innerHTML='<h3>결과가 도출되었습니다</h3><p>나의 AI 활용 유형과 가장 필요한 단계를 확인해 보세요.</p>';
+    const b=app.querySelector('[data-result]');b.disabled=false;b.classList.add('show');
+  };
+  requestAnimationFrame(tick);
+}
+const blanks=t=>t.replace(/\[([^\]]+)\]/g,'<em>$1</em>');
+function panel(k){
+  const s=ST[k],m=R.type==='M';
+  $('#pan').innerHTML=`<h3>${s.n} <span class="s">${s.e}</span></h3><p>${s.t}</p><p style="color:#fff">“${s.q}”</p><div class="lv"><span>나의 점수</span><i style="--v:${R.sc[k]*5}%"></i><b>${R.sc[k]}점 / 20점</b></div>${R.sc[k]<12?'<p class="s">12점보다 낮아 먼저 훈련할 단계입니다.</p>':''}`;
+  app.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===k));
+}
+function result(){
+  const k=R.type,m=k==='M',t=TYPE[k],T=R.t,job=JOBS[A.job],per=!T.alt&&T.b-T.w>0?Math.round(T.x/(T.b-T.w)*100):null,s=A.sat+1;
+  store('ai2026f',null);
+  const hi=R.bavg>=3.5,verdict=hi?(R.total<60?['기본기는 충분, 순서가 필요','읽고 이해하고 표현하는 힘은 갖추었습니다. AI와 일하는 순서를 더하면 성과로 이어집니다.']:['일의 범위를 넓혀도 좋은 상태','기본 문해력과 AI 활용이 모두 안정적입니다. AI로 일의 범위를 넓혀도 좋습니다.']):(R.total<60?['평소 습관이 AI 앞에서도 반복','평소 업무의 습관이 AI와 일할 때도 그대로 나타나는 상태입니다.']:['기본 문해력을 다질 때','AI는 잘 다루고 있습니다. 기본 문해력을 다지면 결과물을 판단하는 힘이 더 커집니다.']);
+  const form=m?KEYS.map(x=>FORM[x]).join('\n'):FORM[k];
+  const it=(id,l,v,b)=>`<div class="it"><button aria-expanded="false" data-it="${id}"><span class="k">${l}</span><strong>${v}</strong><span class="x"></span></button><div class="bd"><div>${b}</div></div></div>`;
+  show(`<section class="card"><div class="lab"><b>나의 AI 활용 유형</b></div>${pic(k)}<h1 tabindex="-1">${t.n}</h1><p class="lead">${t.l}</p><p class="d">${t.d}</p><div class="pts"><span>나의 AI 경쟁력 점수<b>${R.level}</b></span><strong id="sc">${R.total}<small>점</small></strong></div><p class="s" id="same" hidden></p></section>
+<section class="sec"><h2>AI와 일하는 다섯 단계 중<br>${m?`가장 돋보이는 단계는 ${ST[R.best].n}입니다`:`${ST[k].n}${'IE'.includes(k)?'가':'이'} 가장 필요합니다`}</h2><p class="s" style="margin-top:10px">도서 ${NAME}의 일머리 공식인 DRIVE로 살펴본 결과입니다. 글자를 누르면 각 단계의 뜻과 내 점수가 나옵니다.</p>
+<div class="tabs" role="tablist">${KEYS.map(x=>`<button role="tab" data-tab="${x}" class="${!m&&x===k?'w':''}" aria-controls="pan"><em>${!m&&x===k?'나의 보완점':x===R.best&&R.sc[x]>=12?'나의 강점':''}</em><b>${x}</b>${ST[x].n}</button>`).join('')}</div><div class="pan" id="pan" role="tabpanel"></div></section>
+<section class="sec"><h2>더 확인할 수 있는 결산</h2><div class="acc">
+${it('time','올해 나의 업무 능률',`<span id="cu" style="${T.pct<0?'color:var(--hot)':''}">${head(T)}</span>`,`${receipt(A)}<p>${T.alt?'원래 내 일의 범위 밖이었던 업무를 AI와 함께 해낸 기록입니다.':T.net>=8?`올해 아낀 시간은 근무일로 약 ${num(Math.round(T.net/8))}일, 연간 근무 시간의 ${Math.max(1,Math.round(T.net/YEAR*100))}%에 해당합니다.`:T.net<0?`올해 근무일로 약 ${num(Math.max(1,Math.round(-T.net/8)))}일을 더 썼습니다.${T.x?' 수정 시간을 줄이는 것부터 시작해 보세요.':''}`:T.net===0?'AI를 쓰기 전과 같은 시간이 들었습니다.':'아낀 시간은 하루 근무 시간보다 적습니다.'}${s>=4&&T.pct<=0?' 만족도는 높지만 시간은 남지 않았습니다.':T.pct>0&&s<=2?' 능률은 올랐지만 만족도는 낮았습니다. 결과물이 의도와 달랐을 가능성이 있습니다.':''}</p>${per===null?'':`<p>AI로 줄어든 시간의 ${per}%를 수정에 다시 썼습니다. 해외 디지털 노동자 6,000명의 평균은 58%입니다.</p><p class="s">글린 워크AI 인스티튜트, 2026.6. 주당 절약 11시간 중 6.4시간</p>`}`)}
+${it('fix','2027년에 AI와 일하려면 바꿔야 할 습관',t.tip,`${m?'<p>다섯 단계의 문장식을 이으면 바로 일을 시작하는 지시서가 됩니다.</p>':`<div class="ba"><div class="b"><span class="s">기존의 요청</span><p style="margin:2px 0 0">“${t.b}”</p></div><div class="a"><span class="s">${ST[k].n} 문장식으로 바꾼 예</span><p style="margin:2px 0 0">“${blanks(t.a)}”</p><p class="s hl"><em>형광펜</em> 부분이 문장식의 빈칸에 채운 내용입니다.</p></div></div>`}<div class="paper"><b>빈칸을 채워 쓰는 문장식</b><p>${blanks(form)}</p><button data-copy>문장식 복사하기</button></div>`)}
+${it('code','AI에게 더 명확하고 정확하게 지시하려면 내게 어떤 언어코드 C.O.D.E가 필요할까요?',`<span>${R.code.k}<small>(${R.code.e})</small> ${R.code.n}</span>`,`<p>${R.code.t}</p><p style="font-weight:600">${R.code.x}</p><p class="s">C.O.D.E는 내 생각을 AI에게 정확히 전달하는 네 가지 글쓰기 기준입니다.<br>더 자세한 C.O.D.E의 내용은 도서 ${NAME}에서 확인해 보세요.</p>`)}
+${it('ai',`${job.t}에 함께 쓰면 좋은 AI`,`${logo(R.tool[0])}${R.tool[0]}`,`<p>${R.same?`지금 쓰는 ${AIS[A.ai]}도 이 업무에 잘 맞습니다. `:''}${R.tool[1]}</p><p>다만 좋은 도구를 들인 효과는 5%포인트, 전략이 명확했던 조직의 효과는 25%포인트였습니다. 도구보다 일하는 방식의 영향이 컸습니다.</p><p class="s">BCG, 2026. 업무별 추천은 참고용입니다.</p>`)}
+${it('lit','평소 업무의 기본 문해력',verdict[0],`<p>${verdict[1]}</p>${BASIC.map((x,n)=>`<div class="lv" style="margin:0 0 10px"><span>${x.n}</span><i style="--v:${R.basic[n]*20}%"></i><b>${R.basic[n]}점 / 5점</b></div>`).join('')}<p></p>`)}
+</div></section>
+<section class="sec"><blockquote>“앞으로 성과를 가르는 능력은 <span style="white-space:nowrap">AI 문해력이다”</span></blockquote><div class="book"><div class="cv" data-cv></div><div><h3>${BOOK.title}</h3><p class="s">${BOOK.sub}<br>${BOOK.author} 지음, ${BOOK.pub}</p></div><p class="by">문해력 전문가 송숙희 저자가 알려주는<br>AI 시대 새로운 일머리 공식</p></div>
+<div class="sts">${BOOK.stores.map(x=>`<a href="${link(x.id,'result')}" target="_blank" rel="noopener" data-store="${x.id}" aria-label="${x.n}에서 책 보기"><img src="${x.logo}" alt="${x.n}"></a>`).join('')}</div>
+<div class="acts"><button data-share>결과 공유</button><button data-re>다시 진단하기</button></div><p id="msg" class="s" role="status"></p></section>`);
+  setTimeout(()=>panel(m?R.best:k),calm?20:200);
+  const w=A.who||{};
+  bump({done:1,type:{[k]:1},ai:{[AIS[A.ai]]:1},job:{[job.t]:1},...(w.job?{work:{[w.job]:1},workType:{[w.job]:{[k]:1}}}:{}),...(w.sex?{sex:{[w.sex]:1}}:{}),...(w.age?{age:{[w.age]:1}}:{})}).then(async x=>{if(!x)return;try{const d=(await x.f.getDoc(x.ref)).data(),p=$('#same');if(d.done>=100&&p){p.hidden=false;p.style.marginTop='14px';p.textContent=`참여자 ${num(d.done)}명 중 ${Math.round(d.type[k]/d.done*100)}%가 같은 유형입니다.`}}catch(e){}});
+}
+function countUp(){const c=$('#cu'),n=Math.min(900,R.t.pct);if(!c||calm||!n)return;const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/900);c.textContent=sg(Math.round(n*(1-(1-p)**3)),v=>num(v)+'%');if(p<1)requestAnimationFrame(f);else c.textContent=head(R.t)};requestAnimationFrame(f)}
+const say=t=>{const m=$('#msg');if(m)m.textContent=t};
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();return ok}}
+/* 직종 고르기 창 */
+const dlg=$('#dlg');
+function jobs(q=''){
+  const nz=t=>t.normalize('NFC').toLowerCase().replace(/[\s·.,\/&_-]/g,'');q=nz(q);
+  const hit=t=>nz(t).includes(q)||(ALIAS[t]||'').split(' ').some(x=>x===q||q.length>1&&x.startsWith(q)),cur=A.who&&A.who.job;
+  const h=WORK.map(({g,k,l})=>{const some=l.filter(hit),kin=k.split(' ').map(nz).some(x=>x&&(x===q||q.length>1&&(x.includes(q)||x.length>1&&q.includes(x)))),m=!q||nz(g).includes(q)?l:some.length?some:kin?l:[];return m.length?`<h3>${g}</h3><div class="chips">${m.map(t=>`<button data-j="${t}" class="${t===cur?'on':''}">${t}</button>`).join('')}</div>`:''}).join('');
+  $('#jl').innerHTML=h||'<p class="s" style="margin:18px 0 12px">찾는 직종이 없습니다.</p><div class="chips"><button data-j="그 밖의 직종">그 밖의 직종으로 선택</button></div>';$('#jl').scrollTop=0;
+}
+$('#jq').oninput=e=>jobs(e.target.value.trim());
+dlg.onclick=e=>{const b=e.target.closest('[data-j]');if(b){A.who.job=b.dataset.j;$('#wj').classList.add('on');$('#wj span').textContent=b.dataset.j;$('#wn').textContent='다음';store('ai2026f',{i,A});dlg.close()}else if(e.target===dlg)dlg.close()};
+app.addEventListener('click',async e=>{
+  const st=e.target.closest('[data-store]');if(st){bump({click:{[st.dataset.store]:1}});return}
+  const b=e.target.closest('button');if(!b||busy)return;const d=b.dataset;
+  const go=()=>{do i++;while(i<Q.length&&Q[i].skip&&Q[i].skip(A));i<Q.length?step():analyze()};
+  if('new' in d){A={};i=-1;go()}
+  else if('resume' in d){const s=store('ai2026f');A=s.A;i=s.i;step()}
+  else if('next' in d) go();
+  else if('back' in d){do i--;while(i>=0&&Q[i].skip&&Q[i].skip(A));i<0?intro():step()}
+  else if('pick' in d){$('#jq').value='';jobs();dlg.showModal();if(matchMedia('(hover:hover)').matches)$('#jq').focus();else $('#jl').focus()}
+  else if('w' in d){const w=A.who,on=w[d.w]!==d.v;w[d.w]=on?d.v:undefined;b.parentNode.querySelectorAll('button').forEach(x=>{const y=on&&x===b;x.classList.toggle('on',y);x.setAttribute('aria-pressed',y)});$('#wn').textContent=w.job||w.sex||w.age?'다음':'건너뛰기';store('ai2026f',{i,A})}
+  else if('a' in d){const q=Q[i],n=+d.a;
+    busy=true;A[q.k]=n;b.parentNode.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');setTimeout(go,calm?0:340)}
+  else if('result' in d) result();
+  else if('tab' in d) panel(d.tab);
+  else if('it' in d){const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.parentNode.classList.toggle('open',o);if(o&&d.it==='time')countUp()}
+  else if('copy' in d){const f=R.type==='M'?KEYS.map(k=>FORM[k]).join('\n'):FORM[R.type];b.textContent=await copy(f)?'복사했습니다':'복사가 차단되었습니다. 길게 눌러 복사해 주세요'}
+  else if('re' in d) intro();
+  else if('share' in d){const u=location.href.split(/[?#]/)[0],s={title:'2026 나의 AI 연말결산',text:`나의 AI 활용 유형은 ‘${TYPE[R.type].n}’. ${TYPE[R.type].l}입니다.`,url:u};
+    try{if(!navigator.share)throw 0;await navigator.share(s)}catch(x){if(x&&x.name==='AbortError')return;say(await copy(s.text+' '+u)?'결과와 링크를 복사했습니다.':'주소창의 링크를 복사해 공유해 주세요.')}}
+});
+$('#shut').onclick=()=>dlg.close();
+intro();
+}
+</script>
+</body>
+</html>
