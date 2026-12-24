@@ -173,6 +173,14 @@ svg{display:block;width:100%;height:auto}
 .paper em{font-style:normal;background:#dff6ef;padding:1px 4px}
 .paper button{background:#0b0b0d;color:#fff;text-align:center;font-weight:700}
 .book .by{grid-column:1/-1}@media(min-width:560px){.book .cv{grid-row:1/3}.book>div:nth-child(2){align-self:end}.book .by{grid-column:2;align-self:start}}
+.my{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);margin-top:18px;padding-top:16px;font-size:15px;color:var(--sub)}.my b{display:flex;align-items:center;gap:10px;color:#fff;font-size:18px;white-space:nowrap}.my .lg{width:34px;height:34px;border-radius:9px}
+.ev{border:1px solid #fff;padding:22px 20px 20px;position:relative}.ev::before{content:"";position:absolute;inset:-1px -1px auto;height:5px;background:var(--gr)}
+.ev>.k{display:block;font-size:15px;font-weight:700;color:var(--mint);margin-bottom:6px}
+.ev dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:16px 0 20px;font-size:16px;line-height:1.5}.ev dt{color:var(--sub)}
+.ev dd b{font-weight:inherit;white-space:nowrap}
+.ev .cm{background:#fff;color:#0b0b0d;padding:16px;font-size:16px;line-height:1.7;white-space:pre-line;user-select:text;-webkit-user-select:text}
+.ev .two2{display:grid;gap:10px;margin-top:12px}@media(min-width:560px){.ev .two2{grid-template-columns:1fr 1fr}}
+.ev .btn,.ev button{text-align:center;font-weight:700}.ev .hot{background:var(--red);border-color:var(--red)}.ev .hot:hover{background:#c40010}
 blockquote{font-size:clamp(20px,5.2vw,26px);line-height:1.5;font-weight:700;letter-spacing:-.025em}
 .book{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr);gap:22px;align-items:center;margin:26px 0 20px}
 .cv img{width:100%;display:block}
@@ -247,6 +255,13 @@ const BOOK={
     {id:'kyobo', n:'교보문고',logo:'assets/ci_kyobo.png', url:'https://product.kyobobook.co.kr/detail/S000222257337'},
     {id:'yes24', n:'예스24',  logo:'assets/ci_yes24.png', url:'https://www.yes24.com/product/goods/207052103'},
     {id:'aladin',n:'알라딘',  logo:'assets/ci_aladin.png',url:'https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410586138'}]
+};
+/* 인스타 이벤트: url에 이벤트 게시물 주소를 넣으면 결과 화면에 이벤트 칸이 나옵니다.
+   주소가 비어 있거나 end(마감일)가 지나면 자동으로 숨습니다 */
+const EVENT={
+  url:'https://www.instagram.com/vook_da/',
+  end:'2027-01-10', period:'2027년 1월 10일(일)까지',
+  gift:['&lt;일 잘하는 사람의 AI 문해력&gt; 도서','<b>+ 메가커피 모바일 쿠폰 5,000원</b>','5명에게 함께 드립니다']
 };
 /* AI 로고: 아래 이름의 png를 assets 폴더에 넣으면 자동으로 표시됩니다 */
 const LOGO={'챗GPT':'ai_chatgpt','제미나이':'ai_gemini','클로드':'ai_claude','코파일럿':'ai_copilot','퍼플렉시티':'ai_perplexity','감마':'ai_gamma','캔바':'ai_canva','미드저니':'ai_midjourney','힉스필드':'ai_higgsfield','수노':'ai_suno','피클':'ai_pickle'};
@@ -527,7 +542,7 @@ function result(){
   const hi=R.bavg>=3.5,verdict=hi?(R.total<60?['기본기는 충분, 순서가 필요','읽고 이해하고 표현하는 힘은 갖추었습니다. AI와 일하는 순서를 더하면 성과로 이어집니다.']:['일의 범위를 넓혀도 좋은 상태','기본 문해력과 AI 활용이 모두 안정적입니다. AI로 일의 범위를 넓혀도 좋습니다.']):(R.total<60?['평소 습관이 AI 앞에서도 반복','평소 업무의 습관이 AI와 일할 때도 그대로 나타나는 상태입니다.']:['기본 문해력을 다질 때','AI는 잘 다루고 있습니다. 기본 문해력을 다지면 결과물을 판단하는 힘이 더 커집니다.']);
   const form=m?KEYS.map(x=>FORM[x]).join('\n'):FORM[k];
   const it=(id,l,v,b)=>`<div class="it"><button aria-expanded="false" data-it="${id}"><span class="k">${l}</span><strong>${v}</strong><span class="x"></span></button><div class="bd"><div>${b}</div></div></div>`;
-  show(`<section class="card"><div class="lab"><b>나의 AI 활용 유형</b></div>${pic(k)}<h1 tabindex="-1">${t.n}</h1><p class="lead">${t.l}</p><p class="d">${t.d}</p><div class="pts"><span>나의 AI 경쟁력 점수<b>${R.level}</b></span><strong id="sc">${R.total}<small>점</small></strong></div><p class="s" id="same" hidden></p></section>
+  show(`<section class="card"><div class="lab"><b>나의 AI 활용 유형</b></div>${pic(k)}<h1 tabindex="-1">${t.n}</h1><p class="lead">${t.l}</p><p class="d">${t.d}</p><div class="pts"><span>나의 AI 경쟁력 점수<b>${R.level}</b></span><strong id="sc">${R.total}<small>점</small></strong></div><div class="my"><span>올해 내가 <i style="font-style:normal;white-space:nowrap">가장 많이 활용한 AI</i></span><b>${logo(AIS[A.ai])}${myAI()}</b></div><p class="s" id="same" hidden></p></section>
 <section class="sec"><h2>AI와 일하는 다섯 단계 중<br>${m?`가장 돋보이는 단계는 ${ST[R.best].n}입니다`:`${ST[k].n}${'IE'.includes(k)?'가':'이'} 가장 필요합니다`}</h2><p class="s" style="margin-top:10px">도서 ${NAME}의 일머리 공식인 DRIVE로 살펴본 결과입니다. 글자를 누르면 각 단계의 뜻과 내 점수가 나옵니다.</p>
 <div class="tabs" role="tablist">${KEYS.map(x=>`<button role="tab" data-tab="${x}" class="${!m&&x===k?'w':''}" aria-controls="pan"><em>${!m&&x===k?'나의 보완점':x===R.best&&R.sc[x]>=12?'나의 강점':''}</em><b>${x}</b>${ST[x].n}</button>`).join('')}</div><div class="pan" id="pan" role="tabpanel"></div></section>
 <section class="sec"><h2>더 확인할 수 있는 결산</h2><div class="acc">
@@ -537,6 +552,7 @@ ${it('code','AI에게 더 명확하고 정확하게 지시하려면 내게 어�
 ${it('ai',`${job.t}에 함께 쓰면 좋은 AI`,`${logo(R.tool[0])}${R.tool[0]}`,`<p>${R.same?`지금 쓰는 ${AIS[A.ai]}도 이 업무에 잘 맞습니다. `:''}${R.tool[1]}</p><p>다만 좋은 도구를 들인 효과는 5%포인트, 전략이 명확했던 조직의 효과는 25%포인트였습니다. 도구보다 일하는 방식의 영향이 컸습니다.</p><p class="s">BCG, 2026. 업무별 추천은 참고용입니다.</p>`)}
 ${it('lit','평소 업무의 기본 문해력',verdict[0],`<p>${verdict[1]}</p>${BASIC.map((x,n)=>`<div class="lv" style="margin:0 0 10px"><span>${x.n}</span><i style="--v:${R.basic[n]*20}%"></i><b>${R.basic[n]}점 / 5점</b></div>`).join('')}<p></p>`)}
 </div></section>
+${eventBox()}
 <section class="sec"><blockquote>“앞으로 성과를 가르는 능력은 <span style="white-space:nowrap">AI 문해력이다”</span></blockquote><div class="book"><div class="cv" data-cv></div><div><h3>${BOOK.title}</h3><p class="s">${BOOK.sub}<br>${BOOK.author} 지음, ${BOOK.pub}</p></div><p class="by">문해력 전문가 송숙희 저자가 알려주는<br>AI 시대 새로운 일머리 공식</p></div>
 <div class="sts">${BOOK.stores.map(x=>`<a href="${link(x.id,'result')}" target="_blank" rel="noopener" data-store="${x.id}" aria-label="${x.n}에서 책 보기"><img src="${x.logo}" alt="${x.n}"></a>`).join('')}</div>
 <div class="acts"><button data-share>결과 공유</button><button data-re>다시 진단하기</button></div><p id="msg" class="s" role="status"></p></section>`);
@@ -545,6 +561,23 @@ ${it('lit','평소 업무의 기본 문해력',verdict[0],`<p>${verdict[1]}</p>$
   bump({done:1,type:{[k]:1},ai:{[AIS[A.ai]]:1},job:{[job.t]:1},...(w.job?{work:{[w.job]:1},workType:{[w.job]:{[k]:1}}}:{}),...(w.sex?{sex:{[w.sex]:1}}:{}),...(w.age?{age:{[w.age]:1}}:{})}).then(async x=>{if(!x)return;try{const d=(await x.f.getDoc(x.ref)).data(),p=$('#same');if(d.done>=100&&p){p.hidden=false;p.style.marginTop='14px';p.textContent=`참여자 ${num(d.done)}명 중 ${Math.round(d.type[k]/d.done*100)}%가 같은 유형입니다.`}}catch(e){}});
 }
 function countUp(){const c=$('#cu'),n=Math.min(900,R.t.pct);if(!c||calm||!n)return;const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/900);c.textContent=sg(Math.round(n*(1-(1-p)**3)),v=>num(v)+'%');if(p<1)requestAnimationFrame(f);else c.textContent=head(R.t)};requestAnimationFrame(f)}
+/* 인스타 이벤트 칸. 미리보기(클로드, 내 컴퓨터에서 연 파일)에서는 주소가 없어도 보여 줍니다 */
+const evTry=/claude/.test(location.hostname)||location.protocol==='file:';
+const evOpen=()=>(EVENT.url||evTry)&&Date.now()<=new Date(EVENT.end+'T23:59:59+09:00').getTime();
+const myAI=()=>AIS[A.ai]==='그 밖의 AI'?'기타 AI':AIS[A.ai];
+function comment(){
+  const k=R.type,T=R.t,mid=T.pct>0?`올해 업무 능률: ${head(T)}`:R.sc[R.best]>=12?`나의 강점: ${ST[R.best].n}`:'';
+  return `[나의 AI 연말결산]\n▪ 나의 유형: ${TYPE[k].n}\n▪ 올해 가장 많이 활용한 AI: ${myAI()}${mid&&'\n▪ '+mid}\n▪ 2027년에 바꿀 습관: ${TYPE[k].tip}`;
+}
+const eventBox=()=>evOpen()?`<section class="sec"><div class="ev"><span class="k">결과 공유 이벤트</span><h2>내 결과를 댓글로 남기고<br>선물 받으세요</h2><dl><dt>기간</dt><dd>${EVENT.period}</dd><dt>경품</dt><dd>${EVENT.gift.join('<br>')}</dd><dt>참여</dt><dd>내 결과를 복사해 인스타그램 @vook_da의 이벤트 게시물에 댓글로 붙여넣기</dd></dl>
+<p class="cm" id="cm">${comment()}</p><div class="two2"><button class="hot" data-evcopy>1. 내 결과 복사하기</button><a class="btn" href="${EVENT.url||'#'}" target="_blank" rel="noopener" data-evgo>2. 이벤트 참여하기</a></div><p class="s" id="em" role="status" style="margin-top:10px"></p></div></section>`:'';
+/* 새 창이 열리기 전에 끝나야 해서 바로 복사하는 방식을 먼저 씁니다 */
+function copyNow(t){const x=document.createElement('textarea');x.value=t;x.readOnly=true;x.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.append(x);x.select();x.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();return ok}
+function evDone(ok){
+  const c=app.querySelector('[data-evcopy]'),g=app.querySelector('[data-evgo]');
+  if(ok){c.textContent='복사했습니다';c.classList.remove('hot');g.classList.add('hot')}
+  $('#em').textContent=ok?'이벤트 게시물 댓글 창에 붙여넣으면 참여가 끝납니다.':'복사가 차단되었습니다. 위 내용을 길게 눌러 복사해 주세요.';
+}
 const say=t=>{const m=$('#msg');if(m)m.textContent=t};
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();return ok}}
 /* 직종 고르기 창 */
@@ -558,6 +591,8 @@ function jobs(q=''){
 $('#jq').oninput=e=>jobs(e.target.value.trim());
 dlg.onclick=e=>{const b=e.target.closest('[data-j]');if(b){A.who.job=b.dataset.j;$('#wj').classList.add('on');$('#wj span').textContent=b.dataset.j;$('#wn').textContent='다음';store('ai2026g',{i,A});dlg.close()}else if(e.target===dlg)dlg.close()};
 app.addEventListener('click',async e=>{
+  const eg=e.target.closest('[data-evgo]');
+  if(eg){const ok=copyNow(comment());evDone(ok);if(!EVENT.url){e.preventDefault();$('#em').textContent='미리보기입니다. 인스타그램 게시물 주소를 넣으면 이동합니다.';return}bump({event:{go:1}});return}
   const st=e.target.closest('[data-store]');if(st){bump({click:{[st.dataset.store]:1}});return}
   const b=e.target.closest('button');if(!b||busy)return;const d=b.dataset;
   const go=()=>{do i++;while(i<Q.length&&Q[i].skip&&Q[i].skip(A));i<Q.length?step():analyze()};
@@ -574,6 +609,7 @@ app.addEventListener('click',async e=>{
   else if('it' in d){const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.parentNode.classList.toggle('open',o);if(o&&d.it==='time')countUp()}
   else if('copy' in d){const f=R.type==='M'?KEYS.map(k=>FORM[k]).join('\n'):FORM[R.type];b.textContent=await copy(f)?'복사했습니다':'복사가 차단되었습니다. 길게 눌러 복사해 주세요'}
   else if('re' in d) intro();
+  else if('evcopy' in d){const t=comment(),ok=copyNow(t)||await copy(t);evDone(ok);if(ok)bump({event:{copy:1}})}
   else if('share' in d){const u=location.href.split(/[?#]/)[0],s={title:'2026 나의 AI 연말결산',text:`나의 AI 활용 유형은 ‘${TYPE[R.type].n}’. ${TYPE[R.type].l}입니다.`,url:u};
     try{if(!navigator.share)throw 0;await navigator.share(s)}catch(x){if(x&&x.name==='AbortError')return;say(await copy(s.text+' '+u)?'결과와 링크를 복사했습니다.':'주소창의 링크를 복사해 공유해 주세요.')}}
 });
